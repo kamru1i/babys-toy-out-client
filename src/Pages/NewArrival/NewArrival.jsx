@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import img1 from "../../assets/new arrival/A-Frame Cabin.png";
 import img2 from "../../assets/new arrival/Land Rover Classic.png";
 import img3 from "../../assets/new arrival/Table Football.png";
@@ -10,14 +10,14 @@ import "aos/dist/aos.css";
 
 const NewArrival = () => {
   useEffect(() => {
-    AOS.init();
+    AOS.init({ once: true });
   }, []);
 
   return (
     <div
       data-aos="fade-up"
       data-aos-duration="3000"
-      className="mt-36 mb-16 px-7 lg:px-16 "
+      className="mt-36 mb-16 px-7 lg:px-16"
     >
       <div className="space-y-6 mb-16">
         <h2 className="text-3xl lg:text-5xl font-bold text-center">
@@ -30,37 +30,36 @@ const NewArrival = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-center rounded-box bg-white">
         <img
-          className="w-full border border-[#F79837] shadow-lg p-5 h-96"
+          className="w-full object-contain border border-[#F79837] shadow-lg p-5 h-96"
           src={img1}
-          alt="toy"
+          alt="LEGO A-Frame Cabin"
         />
         <div className="grid grid-cols-2 gap-4 w-full">
-          {" "}
           <img
-            className="w-60 h-40 lg:h-52 border border-[#F79837] shadow-lg p-5"
+            className="w-full h-40 lg:h-44 object-contain border border-[#F79837] shadow-lg p-4"
             src={img2}
-            alt="toy"
+            alt="LEGO Land Rover Classic"
           />
           <img
-            className="w-60 h-40 lg:h-52 border border-[#F79837] shadow-lg p-5"
+            className="w-full h-40 lg:h-44 object-contain border border-[#F79837] shadow-lg p-4"
             src={img3}
-            alt="toy"
+            alt="LEGO Table Football"
           />
           <img
-            className="w-60 h-40 lg:h-52 border border-[#F79837] shadow-lg p-5"
+            className="w-full h-40 lg:h-44 object-contain border border-[#F79837] shadow-lg p-4"
             src={img4}
-            alt="toy"
+            alt="LEGO The Lord of the Rings"
           />
           <img
-            className="w-60 h-40 lg:h-52 border border-[#F79837] shadow-lg p-5"
+            className="w-full h-40 lg:h-44 object-contain border border-[#F79837] shadow-lg p-4"
             src={img5}
-            alt="toy"
+            alt="LEGO Colosseum"
           />
         </div>
         <img
-          className="w-full border border-[#F79837] shadow-lg p-5 h-96"
+          className="w-full object-contain border border-[#F79837] shadow-lg p-5 h-96"
           src={img6}
-          alt="toy"
+          alt="LEGO The Little Mermaid"
         />
       </div>
     </div>

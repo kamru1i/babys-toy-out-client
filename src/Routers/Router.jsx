@@ -10,46 +10,57 @@ import ViewDetails from "../Pages/Shared/ViewDetails/ViewDetails";
 import PrivateRoute from "./PrivateRoute";
 import MyToys from "../Pages/MyToys/MyToys";
 import Blogs from "../Pages/Blogs/Blogs";
+import { API_BASE_URL } from "../config/api";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Main></Main>,
-    errorElement: <Error></Error>,
+    element: <Main />,
+    errorElement: <Error />,
     children: [
       {
         path: "/",
-        element: <Home></Home>,
+        element: <Home />,
       },
       {
         path: "/login",
-        element: <Login></Login>,
+        element: <Login />,
       },
       {
         path: "/register",
-        element: <Register></Register>,
+        element: <Register />,
       },
       {
         path: "/allToys",
-        element: <AllToys></AllToys>,
+        element: <AllToys />,
       },
       {
         path: "/toy/:id",
         element: (
           <PrivateRoute>
-            <ViewDetails></ViewDetails>
+            <ViewDetails />
           </PrivateRoute>
         ),
-        loader: ({ params }) =>
-          fetch(
-            `https://toy-marketplace-server-side-orpin.vercel.app/singleToy/${params.id}`
-          ),
+        loader: async ({ params }) => {
+          try {
+            const res = await fetch(
+              `${API_BASE_URL}/singleToy/${encodeURIComponent(params.id)}`
+            );
+            if (!res.ok) {
+              return [];
+            }
+            const data = await res.json();
+            return Array.isArray(data) ? data : data ? [data] : [];
+          } catch {
+            return [];
+          }
+        },
       },
       {
         path: "/myToys",
         element: (
           <PrivateRoute>
-            <MyToys></MyToys>
+            <MyToys />
           </PrivateRoute>
         ),
       },
@@ -57,13 +68,13 @@ const router = createBrowserRouter([
         path: "/addToys",
         element: (
           <PrivateRoute>
-            <AddToy></AddToy>
+            <AddToy />
           </PrivateRoute>
         ),
       },
       {
         path: "/blogs",
-        element: <Blogs></Blogs>,
+        element: <Blogs />,
       },
     ],
   },

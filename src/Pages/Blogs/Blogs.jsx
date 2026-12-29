@@ -1,18 +1,17 @@
-import React from "react";
 import useTitle from "../../hooks/useTitle";
 
 const Blogs = () => {
   useTitle("Blogs");
 
   return (
-    <div className="my-36 px-7 lg:px-16">
-      <h2 className="text-5xl font-bold text-center">
-        Blog Question & <span className="text-[#F79837]">Answer</span>
+    <div className="my-24 lg:my-36 px-7 lg:px-16">
+      <h2 className="text-3xl lg:text-5xl font-bold text-center">
+        Blog Question &amp; <span className="text-[#F79837]">Answer</span>
       </h2>
-      <div className="mt-16 w-1/2 mx-auto">
+      <div className="mt-16 w-full lg:w-2/3 mx-auto">
         <div
           tabIndex={0}
-          className="collapse collapse-arrow border border-base-300 bg-base-100 mb-6  rounded-box"
+          className="collapse collapse-arrow border border-base-300 bg-base-100 mb-6 rounded-box"
         >
           <div className="collapse-title text-xl font-medium">
             What is an access token and refresh token? How do they work and
@@ -25,18 +24,19 @@ const Blogs = () => {
               the access token expires, the client can make a request to the
               authentication server with the refresh token to obtain a new
               access token without requiring the user to re-authenticate. The
-              server verifies the refresh token, and if it's valid, issues a new
-              access token.
+              server verifies the refresh token, and if it&apos;s valid, issues
+              a new access token.
               <br /> <br />
               We can store them in Cookies, Local Storage and Session Storage.
-              When storing tokens on the client-side, it's crucial to consider
-              security measures to protect them from unauthorized access.
+              When storing tokens on the client-side, it&apos;s crucial to
+              consider security measures to protect them from unauthorized
+              access.
             </p>
           </div>
         </div>
         <div
           tabIndex={0}
-          className="collapse collapse-arrow border border-base-300 bg-base-100 mb-6  rounded-box"
+          className="collapse collapse-arrow border border-base-300 bg-base-100 mb-6 rounded-box"
         >
           <div className="collapse-title text-xl font-medium">
             Compare SQL and NoSQL databases?
@@ -52,7 +52,7 @@ const Blogs = () => {
         </div>
         <div
           tabIndex={0}
-          className="collapse collapse-arrow border border-base-300 bg-base-100 mb-6  rounded-box"
+          className="collapse collapse-arrow border border-base-300 bg-base-100 mb-6 rounded-box"
         >
           <div className="collapse-title text-xl font-medium">
             What is express js? What is Nest JS?
@@ -69,7 +69,7 @@ const Blogs = () => {
         </div>
         <div
           tabIndex={0}
-          className="collapse collapse-arrow border border-base-300 bg-base-100 mb-6  rounded-box"
+          className="collapse collapse-arrow border border-base-300 bg-base-100 mb-6 rounded-box"
         >
           <div className="collapse-title text-xl font-medium">
             What is MongoDB aggregate and how does it work?
@@ -78,7 +78,7 @@ const Blogs = () => {
             <p>
               Aggregation is a way of processing a large number of documents in
               a collection by means of passing them through different stages. In
-              MongoDB, It allows us to process and transform data from multiple
+              MongoDB, it allows us to process and transform data from multiple
               documents within a collection, providing capabilities for
               grouping, filtering, sorting, projecting, and performing various
               computations on the data.

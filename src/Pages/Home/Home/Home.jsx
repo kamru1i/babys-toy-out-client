@@ -1,4 +1,3 @@
-import React from "react";
 import Banner from "../Banner/Banner";
 import Gallery from "../Gallery/Gallery";
 import Category from "../Category/Category";
@@ -11,11 +10,11 @@ const Home = () => {
 
   return (
     <div>
-      <Banner></Banner>
-      <Gallery></Gallery>
-      <Category></Category>
-      <NewArrival></NewArrival>
-      <FollowUs></FollowUs>
+      <Banner />
+      <Gallery />
+      <Category />
+      <NewArrival />
+      <FollowUs />
     </div>
   );
 };

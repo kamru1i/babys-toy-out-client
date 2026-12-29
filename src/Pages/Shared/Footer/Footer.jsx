@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import logo from "../../../assets/toy-logo.svg";
 import {
@@ -11,31 +10,36 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="footer p-16 justify-between bg-[#F5F5F5] text-base-content">
-      <div>
+    <footer
+      id="footer"
+      className="footer sm:footer-horizontal p-10 lg:p-16 justify-between bg-[#F5F5F5] text-base-content"
+    >
+      <aside>
         <Link to="/" className="flex items-center gap-1">
-          <img className="h-10 w-10" src={logo} alt="logo" />
+          <img className="h-10 w-10" src={logo} alt="Baby's Toy Out logo" />
         </Link>
         <div className="space-y-2">
           <Link to="/" className="font-extrabold text-base lg:text-xl">
-            Baby's <span className="text-[#F79837]">Toy Out</span>
+            Baby&apos;s <span className="text-[#F79837]">Toy Out</span>
           </Link>
 
-          <p className="flex gap-3 text-lg">
-            <FaGoogle></FaGoogle>
-            <FaFacebookF></FaFacebookF>
-            <FaTwitter></FaTwitter>
-            <FaInstagram></FaInstagram>
-            <FaGithub></FaGithub>
+          <p className="flex gap-3 text-lg" aria-label="Social media icons">
+            <FaGoogle aria-hidden="true" />
+            <FaFacebookF aria-hidden="true" />
+            <FaTwitter aria-hidden="true" />
+            <FaInstagram aria-hidden="true" />
+            <FaGithub aria-hidden="true" />
           </p>
 
           <p>
-            <small>Copyright © 2023 - All right reserved</small>
+            <small>
+              Copyright © {new Date().getFullYear()} - All rights reserved
+            </small>
           </p>
         </div>
-      </div>
-      <div>
-        <span className="footer-title">Services</span>
+      </aside>
+      <nav>
+        <h6 className="footer-title">Services</h6>
         <Link to="/" className="link link-hover">
           Home
         </Link>
@@ -48,30 +52,30 @@ const Footer = () => {
         <Link to="/blogs" className="link link-hover">
           Blogs
         </Link>
-      </div>
+      </nav>
 
-      <div>
-        <span className="footer-title">Legal</span>
-        <a className="link link-hover">Terms of use</a>
-        <a className="link link-hover">Privacy policy</a>
-        <a className="link link-hover">Cookie policy</a>
-      </div>
-      <div>
-        <span className="footer-title">Contact Us</span>
-        <a className="link link-hover">
+      <nav>
+        <h6 className="footer-title">Legal</h6>
+        <span className="text-sm">Terms of use</span>
+        <span className="text-sm">Privacy policy</span>
+        <span className="text-sm">Cookie policy</span>
+      </nav>
+      <nav>
+        <h6 className="footer-title">Contact Us</h6>
+        <a href="tel:+8801839006867" className="link link-hover">
           Phone: <span>+880 1839 00 6867</span>
         </a>
-        <a className="link link-hover">
+        <a href="mailto:contact@babystoyout.com" className="link link-hover">
           Email: <span>contact@babystoyout.com</span>
         </a>
-        <a className="link link-hover">
+        <span className="text-sm">
           Address:{" "}
           <span>
             4312, Chittagong
             <br /> Bangladesh
           </span>
-        </a>
-      </div>
+        </span>
+      </nav>
     </footer>
   );
 };

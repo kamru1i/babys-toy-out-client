@@ -1,27 +1,90 @@
-import React, { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import CategoryCard from "./CategoryCard";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { ClipLoader } from "react-spinners";
+import { API_BASE_URL } from "../../../config/api";
+
+const CATEGORIES = [
+  "Lego City",
+  "Lego Star War",
+  "Lego Architecture",
+  "Lego Car",
+];
 
 const Category = () => {
   const [allToys, setAllToys] = useState([]);
-  const [categoryName, setCategoryName] = useState("Lego City");
+  const [categoryName, setCategoryName] = useState(CATEGORIES[0]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
+    AOS.init({ once: true });
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
     fetch(
-      `https://toy-marketplace-server-side-orpin.vercel.app/categoryFiltered?category=${categoryName}`
+      `${API_BASE_URL}/categoryFiltered?category=${encodeURIComponent(
+        categoryName
+      )}`,
+      { signal: controller.signal }
     )
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to load category toys");
+        }
+        return res.json();
+      })
       .then((data) => {
-        setAllToys(data);
-        AOS.init();
+        setAllToys(Array.isArray(data) ? data : []);
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") {
+          setAllToys([]);
+          setError("Could not load toys for this category right now.");
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       });
+
+    return () => controller.abort();
   }, [categoryName]);
 
-  const handleCategory = (category) => {
-    setCategoryName(category);
+  const renderPanelContent = () => {
+    if (loading) {
+      return (
+        <div className="flex justify-center py-12">
+          <ClipLoader color="#F79837" size={50} />
+        </div>
+      );
+    }
+
+    if (error) {
+      return <p className="text-red-600 text-lg py-10">{error}</p>;
+    }
+
+    if (allToys.length === 0) {
+      return (
+        <p className="text-gray-500 text-lg py-10">
+          No toys found in this category.
+        </p>
+      );
+    }
+
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+        {allToys.map((toy) => (
+          <CategoryCard key={toy._id} toy={toy} />
+        ))}
+      </div>
+    );
   };
 
   return (
@@ -39,78 +102,26 @@ const Category = () => {
           experience.
         </p>
       </div>
-      <Tabs className="text-center">
+      <Tabs
+        className="text-center"
+        selectedIndex={CATEGORIES.indexOf(categoryName)}
+        onSelect={(index) => {
+          setLoading(true);
+          setError("");
+          setCategoryName(CATEGORIES[index]);
+        }}
+      >
         <TabList>
-          {/* Tab 01 */}
-          <Tab>
-            <h5
-              onClick={() => handleCategory("Lego City")}
-              className="text-lg font-medium"
-            >
-              Lego City
-            </h5>
-          </Tab>
-          {/* Tab 02 */}
-          <Tab>
-            <h5
-              onClick={() => handleCategory("Lego Star War")}
-              className="text-lg font-medium"
-            >
-              Lego Star War
-            </h5>
-          </Tab>
-          {/* Tab 03 */}
-          <Tab>
-            <h5
-              onClick={() => handleCategory("Lego Architechture")}
-              className="text-lg font-medium"
-            >
-              Lego Architechture
-            </h5>
-          </Tab>
-          {/* Tab 04 */}
-          <Tab>
-            <h5
-              onClick={() => handleCategory("Lego Car")}
-              className="text-lg font-medium"
-            >
-              Lego Car
-            </h5>
-          </Tab>
+          {CATEGORIES.map((category) => (
+            <Tab key={category}>
+              <span className="text-lg font-medium">{category}</span>
+            </Tab>
+          ))}
         </TabList>
 
-        {/* Tab 01 */}
-        <TabPanel>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-            {allToys.map((toy) => (
-              <CategoryCard key={toy._id} toy={toy}></CategoryCard>
-            ))}
-          </div>
-        </TabPanel>
-        {/* Tab 02 */}
-        <TabPanel>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-            {allToys.map((toy) => (
-              <CategoryCard key={toy._id} toy={toy}></CategoryCard>
-            ))}
-          </div>
-        </TabPanel>
-        {/* Tab 03 */}
-        <TabPanel>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-            {allToys.map((toy) => (
-              <CategoryCard key={toy._id} toy={toy}></CategoryCard>
-            ))}
-          </div>
-        </TabPanel>
-        {/* Tab 04 */}
-        <TabPanel>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-            {allToys.map((toy) => (
-              <CategoryCard key={toy._id} toy={toy}></CategoryCard>
-            ))}
-          </div>
-        </TabPanel>
+        {CATEGORIES.map((category) => (
+          <TabPanel key={category}>{renderPanelContent()}</TabPanel>
+        ))}
       </Tabs>
     </div>
   );
