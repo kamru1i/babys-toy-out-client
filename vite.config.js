@@ -4,4 +4,32 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    rolldownOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (id.includes("firebase")) return "firebase";
+          if (
+            id.includes("/react/") ||
+            id.includes("/react-dom/") ||
+            id.includes("react-router")
+          ) {
+            return "react-vendor";
+          }
+          if (
+            id.includes("react-icons") ||
+            id.includes("sweetalert2") ||
+            id.includes("aos") ||
+            id.includes("react-tabs") ||
+            id.includes("react-hook-form") ||
+            id.includes("react-spinners")
+          ) {
+            return "ui-vendor";
+          }
+          return undefined;
+        },
+      },
+    },
+  },
 });

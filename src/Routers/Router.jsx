@@ -1,45 +1,72 @@
+import { Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import Main from "../Layout/Main";
-import Error from "../Pages/Error/Error";
-import Login from "../Pages/Login/Login/Login";
-import Register from "../Pages/Login/Register/Register";
-import Home from "../Pages/Home/Home/Home";
-import AddToy from "../Pages/AddToy/AddToy";
-import AllToys from "../Pages/AllToys/AllToys";
-import ViewDetails from "../Pages/Shared/ViewDetails/ViewDetails";
 import PrivateRoute from "./PrivateRoute";
-import MyToys from "../Pages/MyToys/MyToys";
-import Blogs from "../Pages/Blogs/Blogs";
 import { API_BASE_URL } from "../config/api";
+import { PageSkeleton } from "../components/Skeletons";
+import {
+  AddToy,
+  AllToys,
+  Blogs,
+  Cart,
+  ErrorPage,
+  Home,
+  Login,
+  MyToys,
+  Orders,
+  Register,
+  ViewDetails,
+  Wishlist,
+} from "./lazyPages";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Main />,
-    errorElement: <Error />,
+    errorElement: (
+      <Suspense fallback={<PageSkeleton />}>
+        <ErrorPage />
+      </Suspense>
+    ),
     children: [
       {
         path: "/",
-        element: <Home />,
+        element: (
+          <Suspense fallback={<PageSkeleton />}>
+            <Home />
+          </Suspense>
+        ),
       },
       {
         path: "/login",
-        element: <Login />,
+        element: (
+          <Suspense fallback={<PageSkeleton />}>
+            <Login />
+          </Suspense>
+        ),
       },
       {
         path: "/register",
-        element: <Register />,
+        element: (
+          <Suspense fallback={<PageSkeleton />}>
+            <Register />
+          </Suspense>
+        ),
       },
       {
         path: "/allToys",
-        element: <AllToys />,
+        element: (
+          <Suspense fallback={<PageSkeleton />}>
+            <AllToys />
+          </Suspense>
+        ),
       },
       {
         path: "/toy/:id",
         element: (
-          <PrivateRoute>
+          <Suspense fallback={<PageSkeleton />}>
             <ViewDetails />
-          </PrivateRoute>
+          </Suspense>
         ),
         loader: async ({ params }) => {
           try {
@@ -57,24 +84,58 @@ const router = createBrowserRouter([
         },
       },
       {
+        path: "/cart",
+        element: (
+          <Suspense fallback={<PageSkeleton />}>
+            <Cart />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/wishlist",
+        element: (
+          <Suspense fallback={<PageSkeleton />}>
+            <Wishlist />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/orders",
+        element: (
+          <Suspense fallback={<PageSkeleton />}>
+            <PrivateRoute>
+              <Orders />
+            </PrivateRoute>
+          </Suspense>
+        ),
+      },
+      {
         path: "/myToys",
         element: (
-          <PrivateRoute>
-            <MyToys />
-          </PrivateRoute>
+          <Suspense fallback={<PageSkeleton />}>
+            <PrivateRoute>
+              <MyToys />
+            </PrivateRoute>
+          </Suspense>
         ),
       },
       {
         path: "/addToys",
         element: (
-          <PrivateRoute>
-            <AddToy />
-          </PrivateRoute>
+          <Suspense fallback={<PageSkeleton />}>
+            <PrivateRoute>
+              <AddToy />
+            </PrivateRoute>
+          </Suspense>
         ),
       },
       {
         path: "/blogs",
-        element: <Blogs />,
+        element: (
+          <Suspense fallback={<PageSkeleton />}>
+            <Blogs />
+          </Suspense>
+        ),
       },
     ],
   },

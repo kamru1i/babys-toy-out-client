@@ -1,10 +1,10 @@
-import follow1 from "../../assets/follow us/follow 01.jpg";
-import follow2 from "../../assets/follow us/follow 02.jpg";
-import follow3 from "../../assets/follow us/follow 03.jpg";
-import follow4 from "../../assets/follow us/follow 04.jpg";
-import follow5 from "../../assets/follow us/follow 05.jpg";
-import follow6 from "../../assets/follow us/follow 06.jpg";
-import follow7 from "../../assets/follow us/follow 07.jpg";
+import follow1 from "../../assets/follow-us/follow-01.webp";
+import follow2 from "../../assets/follow-us/follow-02.webp";
+import follow3 from "../../assets/follow-us/follow-03.webp";
+import follow4 from "../../assets/follow-us/follow-04.webp";
+import follow5 from "../../assets/follow-us/follow-05.webp";
+import follow6 from "../../assets/follow-us/follow-06.webp";
+import follow7 from "../../assets/follow-us/follow-07.webp";
 import logo from "../../assets/toy-logo.svg";
 import { FaInstagram, FaArrowRight } from "react-icons/fa";
 
@@ -20,42 +20,37 @@ const FOLLOW_IMAGES = [
 
 const FollowUs = () => {
   return (
-    <div className="my-36 px-7 lg:px-16">
-      <div className="space-y-6 mb-16">
+    <div className="my-24 px-7 lg:px-16">
+      <div className="space-y-4 mb-12">
         <h2 className="text-3xl lg:text-5xl font-bold text-center">
           Follow Us <span className="text-[#F79837]">Instagram</span>
         </h2>
-        <p className="text-center text-xl">
-          Follow us on instagram to get every new toy and others update.
+        <p className="text-center text-lg lg:text-xl opacity-80">
+          Follow us on Instagram to get every new toy drop and collector update.
         </p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
         {FOLLOW_IMAGES.map((item) => (
           <div
             key={item.alt}
-            className="card w-full h-full border border-[#F79837] p-4"
+            className="card bg-base-100 w-full h-full border border-[#F79837]/60 p-3 shadow-sm"
           >
             <img
+              loading="lazy"
               className="w-full h-56 lg:h-32 object-cover rounded"
               src={item.src}
               alt={item.alt}
             />
-            <div className="flex items-center justify-end mt-6 gap-2">
-              <FaInstagram className="h-5 w-5" aria-hidden="true" />
-              <p className="text-sm xl:text-base">Follow Us</p>
-              <FaArrowRight className="h-4 w-4" aria-hidden="true" />
+            <div className="flex items-center justify-end mt-4 gap-2 text-sm opacity-80">
+              <FaInstagram className="h-4 w-4" aria-hidden="true" />
+              <span>Follow Us</span>
+              <FaArrowRight className="h-3 w-3" aria-hidden="true" />
             </div>
           </div>
         ))}
       </div>
 
-      <div className="flex items-center justify-end mt-6 gap-2">
-        <FaInstagram className="h-5 w-5" aria-hidden="true" />
-        <p className="text-lg">Follow Us</p>
-        <FaArrowRight className="h-4 w-4" aria-hidden="true" />
-      </div>
-
-      <div className="stats shadow flex flex-col lg:flex-row items-center justify-between mt-16 w-full">
+      <div className="stats stats-vertical lg:stats-horizontal bg-base-200 border border-base-300 shadow mt-14 w-full">
         <div className="stat">
           <div className="stat-figure text-primary">
             <svg
@@ -101,15 +96,15 @@ const FollowUs = () => {
         <div className="stat">
           <div className="stat-figure text-secondary">
             <div className="avatar avatar-online">
-              <div className="w-16 rounded-full">
+              <div className="w-16 rounded-full bg-base-100 p-1">
                 <img src={logo} alt="Baby's Toy Out logo" />
               </div>
             </div>
           </div>
           <div className="stat-value">86%</div>
-          <div className="stat-title">Engaged Client</div>
+          <div className="stat-title">Engaged Collectors</div>
           <div className="stat-desc text-secondary">
-            31 order to deliver now
+            31 orders delivering now
           </div>
         </div>
       </div>

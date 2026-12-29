@@ -1,10 +1,41 @@
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import {
+  FaHeart,
+  FaMoon,
+  FaShoppingCart,
+  FaSun,
+  FaBoxOpen,
+} from "react-icons/fa";
 import logo from "../../../assets/toy-logo.svg";
 import { AuthContext } from "../../../Providers/AuthContext";
+import { ShopContext } from "../../../Providers/ShopContext";
 
 const NavBar = () => {
   const { user, logOutUser } = useContext(AuthContext);
+  const { cartCount, wishlistCount } = useContext(ShopContext);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("bto-theme") === "mytheme-dark"
+        ? "mytheme-dark"
+        : "mytheme";
+    } catch {
+      return "mytheme";
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("bto-theme", theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "mytheme-dark" ? "mytheme" : "mytheme-dark"));
+  };
 
   const handleLogOut = () => {
     logOutUser().catch((error) => {
@@ -25,7 +56,7 @@ const NavBar = () => {
   const avatar = user?.photoURL ? (
     <img
       title={user.displayName || user.email}
-      className="w-10 h-10 rounded-full object-cover border border-[#F79837]"
+      className="w-9 h-9 rounded-full object-cover border-2 border-[#F79837]"
       src={user.photoURL}
       alt={user.displayName || "User avatar"}
       referrerPolicy="no-referrer"
@@ -33,7 +64,7 @@ const NavBar = () => {
   ) : (
     <div
       title={user?.displayName || user?.email}
-      className="w-10 h-10 rounded-full bg-[#F79837] text-white font-bold flex items-center justify-center"
+      className="w-9 h-9 rounded-full bg-[#F79837] text-white font-bold flex items-center justify-center"
     >
       {userInitial}
     </div>
@@ -63,6 +94,12 @@ const NavBar = () => {
               Add Toys
             </NavLink>
           </li>
+          <li>
+            <NavLink to="/orders" className={navLinkClass}>
+              <FaBoxOpen className="inline mr-1" aria-hidden="true" />
+              Orders
+            </NavLink>
+          </li>
         </>
       )}
       <li>
@@ -74,7 +111,7 @@ const NavBar = () => {
   );
 
   return (
-    <nav className="navbar bg-[#F5F5F5] px-5 lg:px-16 py-4 lg:py-6">
+    <nav className="navbar bg-base-200/95 backdrop-blur border-b border-base-300 sticky top-0 z-40 px-4 lg:px-14 py-3">
       <div className="navbar-start gap-2">
         <div className="dropdown lg:hidden">
           <button
@@ -100,10 +137,10 @@ const NavBar = () => {
           </button>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content mt-3 z-50 p-2 shadow bg-base-100 rounded-box w-48"
+            className="menu menu-sm dropdown-content mt-3 z-50 p-2 shadow-lg bg-base-100 border border-base-300 rounded-box w-52"
           >
             {navLinks}
-            <li className="mt-2 border-t pt-2">
+            <li className="mt-2 border-t border-base-300 pt-2">
               {user ? (
                 <div className="flex items-center justify-between gap-2 px-1">
                   {avatar}
@@ -140,26 +177,68 @@ const NavBar = () => {
         </ul>
       </div>
 
-      <div className="navbar-end hidden lg:flex items-center gap-3">
-        {user ? (
-          <>
-            {avatar}
-            <button
-              type="button"
-              onClick={handleLogOut}
-              className="px-4 py-2 text-lg font-bold bg-[#F79837] text-white border-2 border-[#F79837] rounded hover:bg-transparent hover:text-[#F79837] transition-colors"
+      <div className="navbar-end flex items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === "mytheme-dark" ? "light" : "dark"} mode`}
+          title={`Switch to ${theme === "mytheme-dark" ? "light" : "dark"} mode`}
+          className="btn btn-ghost btn-circle btn-sm sm:btn-md"
+        >
+          {theme === "mytheme-dark" ? (
+            <FaSun className="h-5 w-5 text-warning" aria-hidden="true" />
+          ) : (
+            <FaMoon className="h-4 w-4" aria-hidden="true" />
+          )}
+        </button>
+
+        <Link
+          to="/wishlist"
+          aria-label={`Wishlist (${wishlistCount})`}
+          className="btn btn-ghost btn-circle btn-sm sm:btn-md relative"
+        >
+          <FaHeart className="h-5 w-5 text-rose-500" aria-hidden="true" />
+          {wishlistCount > 0 && (
+            <span className="badge badge-xs badge-accent font-bold absolute top-1 right-1">
+              {wishlistCount}
+            </span>
+          )}
+        </Link>
+
+        <Link
+          to="/cart"
+          aria-label={`Cart (${cartCount})`}
+          className="btn btn-ghost btn-circle btn-sm sm:btn-md relative"
+        >
+          <FaShoppingCart className="h-5 w-5" aria-hidden="true" />
+          {cartCount > 0 && (
+            <span className="badge badge-xs bg-[#F79837] text-white border-0 font-bold absolute top-1 right-1">
+              {cartCount}
+            </span>
+          )}
+        </Link>
+
+        <div className="hidden lg:flex items-center gap-3 ml-2">
+          {user ? (
+            <>
+              {avatar}
+              <button
+                type="button"
+                onClick={handleLogOut}
+                className="px-4 py-1.5 text-base font-bold bg-[#F79837] text-white border-2 border-[#F79837] rounded hover:bg-transparent hover:text-[#F79837] transition-colors cursor-pointer"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/login"
+              className="px-4 py-1.5 text-base font-bold bg-[#F79837] text-white border-2 border-[#F79837] rounded hover:bg-transparent hover:text-[#F79837] transition-colors"
             >
-              Logout
-            </button>
-          </>
-        ) : (
-          <Link
-            to="/login"
-            className="px-4 py-2 text-lg font-bold bg-[#F79837] text-white border-2 border-[#F79837] rounded hover:bg-transparent hover:text-[#F79837] transition-colors"
-          >
-            Login
-          </Link>
-        )}
+              Login
+            </Link>
+          )}
+        </div>
       </div>
     </nav>
   );

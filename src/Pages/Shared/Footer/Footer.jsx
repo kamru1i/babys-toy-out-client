@@ -12,7 +12,7 @@ const Footer = () => {
   return (
     <footer
       id="footer"
-      className="footer sm:footer-horizontal p-10 lg:p-16 justify-between bg-[#F5F5F5] text-base-content"
+      className="footer sm:footer-horizontal p-10 lg:p-16 justify-between bg-base-200 text-base-content border-t border-base-300"
     >
       <aside>
         <Link to="/" className="flex items-center gap-1">
@@ -39,15 +39,18 @@ const Footer = () => {
         </div>
       </aside>
       <nav>
-        <h6 className="footer-title">Services</h6>
+        <h6 className="footer-title">Marketplace</h6>
         <Link to="/" className="link link-hover">
           Home
         </Link>
         <Link to="/allToys" className="link link-hover">
           All Toys
         </Link>
-        <Link to="/" className="link link-hover">
-          About Us
+        <Link to="/cart" className="link link-hover">
+          Cart
+        </Link>
+        <Link to="/wishlist" className="link link-hover">
+          Wishlist
         </Link>
         <Link to="/blogs" className="link link-hover">
           Blogs

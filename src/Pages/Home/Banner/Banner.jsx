@@ -1,31 +1,42 @@
 import { Link } from "react-router-dom";
+import heroBg from "../../../assets/banner-hero.webp";
 
 const Banner = () => {
   return (
     <div
-      className="hero place-items-start min-h-[700px]"
+      className="hero place-items-start min-h-[600px] lg:min-h-[680px]"
       style={{
-        backgroundImage: `url("https://i.ibb.co/Dts6bfz/baby-kid-toys-banner-background-wooden-blocks-train-car-plane-pop-fidget-toy-yellow-background-top-v.jpg")`,
+        backgroundImage: `url(${heroBg})`,
       }}
     >
-      <div className="hero-content text-left text-white bg-gradient-to-r h-full from-[#151515] to-[rgba(21,21,21,0)] px-7 lg:px-16">
-        <div>
-          <h1 className="mb-5 text-3xl lg:text-7xl font-extrabold w-full lg:w-1/2">
+      <div className="hero-content text-left text-white bg-gradient-to-r w-full h-full from-[#111827]/90 via-[#111827]/65 to-transparent px-7 lg:px-16 py-16">
+        <div className="max-w-3xl">
+          <span className="inline-block mb-4 px-3 py-1 rounded-full bg-[#F79837]/20 border border-[#F79837]/50 text-[#F79837] font-semibold text-sm tracking-wide">
+            Curated Collector LEGO Marketplace
+          </span>
+          <h1 className="mb-5 text-4xl lg:text-7xl font-extrabold leading-tight">
             Baby&apos;s <span className="text-[#F79837]">Toy Out,</span> Makes a
             Sweet Memory
           </h1>
-          <p className="mb-5 text-xl w-full lg:w-1/2">
-            Dream of a world where children can laugh and play and not be blown
-            up by a mine they thought was a toy. Toys are intriguing, and I want
-            to see what I can do with them. On a deeper level, they represent
-            one way that society socializes its young.
+          <p className="mb-8 text-lg lg:text-xl text-gray-200 max-w-2xl">
+            Discover authentic LEGO City, Star Wars, Architecture, and Technic
+            sets with real-time filtering, customer reviews, wishlist, and
+            seamless demo checkout.
           </p>
-          <Link
-            to="/allToys"
-            className="inline-block px-5 py-3 text-lg font-bold bg-[#F79837] text-white border-2 border-[#F79837] rounded hover:bg-transparent hover:text-[#F79837] transition-colors"
-          >
-            Watch Toys
-          </Link>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              to="/allToys"
+              className="inline-block px-6 py-3 text-lg font-bold bg-[#F79837] text-white border-2 border-[#F79837] rounded-lg hover:bg-transparent hover:text-[#F79837] transition-colors"
+            >
+              Explore Toys
+            </Link>
+            <a
+              href="#categories"
+              className="inline-block px-6 py-3 text-lg font-bold text-white border-2 border-white/70 rounded-lg hover:bg-white hover:text-gray-900 transition-colors"
+            >
+              Browse Categories
+            </a>
+          </div>
         </div>
       </div>
     </div>

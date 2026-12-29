@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import loginImg from "../../../assets/Login/login.jpg";
+import loginImg from "../../../assets/login/login.webp";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
@@ -50,65 +50,65 @@ const Register = () => {
   };
 
   return (
-    <div className="my-16 px-7 lg:px-16 flex flex-col lg:flex-row items-center gap-10">
+    <div className="my-12 lg:my-16 px-7 lg:px-16 flex flex-col lg:flex-row items-center gap-10">
       <img
-        className="w-full lg:w-1/2 rounded-lg object-cover"
+        className="w-full lg:w-1/2 rounded-xl object-cover shadow-md"
         src={loginImg}
         alt="Baby's Toy Out register illustration"
       />
-      <div className="w-full lg:w-1/2 card border border-gray-300 p-6 lg:p-16">
-        <h2 className="text-3xl lg:text-5xl font-bold text-center mb-10 lg:mb-14">
-          Please Register
+      <div className="w-full lg:w-1/2 card bg-base-100 border border-base-300 shadow-sm p-6 lg:p-12">
+        <h2 className="text-3xl lg:text-5xl font-bold text-center mb-8">
+          Create <span className="text-[#F79837]">Account</span>
         </h2>
         <form onSubmit={handleSubmit(handleRegister)}>
-          <div className="space-y-6">
-            <label className="flex flex-col gap-2 text-lg">
+          <div className="space-y-5">
+            <label className="flex flex-col gap-2 text-base font-medium">
               Name
               <input
-                className="p-4 border border-gray-300 rounded"
+                className="input input-bordered w-full bg-base-100"
                 {...register("name", { required: "Name is required" })}
                 placeholder="Your Name"
                 type="text"
               />
               {errors.name && (
-                <span className="text-sm text-red-600">
+                <span className="text-sm text-error">
                   {errors.name.message}
                 </span>
               )}
             </label>
-            <label className="flex flex-col gap-2 text-lg">
+            <label className="flex flex-col gap-2 text-base font-medium">
               Photo URL
               <input
-                className="p-4 border border-gray-300 rounded"
+                className="input input-bordered w-full bg-base-100"
                 {...register("image", { required: "Photo URL is required" })}
-                placeholder="Photo URL"
+                placeholder="https://..."
                 type="url"
               />
               {errors.image && (
-                <span className="text-sm text-red-600">
+                <span className="text-sm text-error">
                   {errors.image.message}
                 </span>
               )}
             </label>
-            <label className="flex flex-col gap-2 text-lg">
+            <label className="flex flex-col gap-2 text-base font-medium">
               Email
               <input
-                className="p-4 border border-gray-300 rounded"
+                className="input input-bordered w-full bg-base-100"
                 {...register("email", { required: "Email is required" })}
                 placeholder="Your Email"
                 type="email"
               />
               {errors.email && (
-                <span className="text-sm text-red-600">
+                <span className="text-sm text-error">
                   {errors.email.message}
                 </span>
               )}
             </label>
 
-            <label className="flex flex-col gap-2 text-lg">
+            <label className="flex flex-col gap-2 text-base font-medium">
               Password
               <input
-                className="p-4 border border-gray-300 rounded"
+                className="input input-bordered w-full bg-base-100"
                 {...register("password", {
                   required: "Password is required",
                   minLength: {
@@ -120,38 +120,38 @@ const Register = () => {
                 type="password"
               />
               {errors.password && (
-                <span className="text-sm text-red-600">
+                <span className="text-sm text-error">
                   {errors.password.message}
                 </span>
               )}
             </label>
             {errorMessage && (
-              <p className="text-red-600 font-semibold">{errorMessage}</p>
+              <p className="text-error font-semibold text-sm">{errorMessage}</p>
             )}
             <button
-              className="btn btn-ghost text-lg font-bold text-white bg-[#F79837] w-full border-2 border-[#F79837] rounded hover:bg-transparent hover:text-[#F79837]"
+              className="btn w-full text-base font-bold text-white bg-[#F79837] border-2 border-[#F79837] rounded hover:bg-[#e58524] hover:border-[#e58524]"
               type="submit"
             >
               Register
             </button>
           </div>
         </form>
-        <p className="text-lg mt-6 text-center">
+        <p className="text-base mt-6 text-center">
           Already have an account? Please{" "}
-          <Link to="/login" className="underline text-[#F79837]">
+          <Link to="/login" className="underline text-[#F79837] font-semibold">
             Login
           </Link>
         </p>
 
-        <div className="flex items-center justify-center mt-6 gap-6">
-          <button
-            type="button"
-            onClick={handleGoogleSignIn}
-            className="btn btn-outline inline-flex items-center gap-2 text-lg font-semibold border-2 border-[#F79837] hover:bg-[#F79837] hover:text-white hover:border-[#F79837] rounded-full"
-          >
-            <FcGoogle className="h-6 w-6" /> Sign In with Google
-          </button>
-        </div>
+        <div className="divider">OR</div>
+
+        <button
+          type="button"
+          onClick={handleGoogleSignIn}
+          className="btn btn-outline w-full inline-flex items-center gap-2 text-base font-semibold border-base-300 hover:bg-base-200 rounded-full"
+        >
+          <FcGoogle className="h-6 w-6" /> Sign In with Google
+        </button>
       </div>
     </div>
   );

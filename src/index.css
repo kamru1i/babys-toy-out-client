@@ -14,12 +14,57 @@
   --color-primary-content: #ffffff;
   --color-secondary: #f000b8;
   --color-secondary-content: #ffffff;
-  --color-accent: #37cdbe;
-  --color-accent-content: #1f2937;
+  --color-accent: #f79837;
+  --color-accent-content: #ffffff;
   --color-neutral: #3d4451;
   --color-neutral-content: #ffffff;
   --color-info: #3abff8;
-  --color-success: #36d399;
-  --color-warning: #fbbd23;
-  --color-error: #f87272;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+}
+
+@plugin "daisyui/theme" {
+  name: "mytheme-dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #111827;
+  --color-base-200: #1f2937;
+  --color-base-300: #374151;
+  --color-base-content: #f3f4f6;
+  --color-primary: #8b5cf6;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ec4899;
+  --color-secondary-content: #ffffff;
+  --color-accent: #f79837;
+  --color-accent-content: #111827;
+  --color-neutral: #374151;
+  --color-neutral-content: #f9fafb;
+  --color-info: #38bdf8;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+}
+
+/* Smooth theme-aware react-tabs styling */
+.react-tabs__tab-list {
+  border-bottom: 1px solid var(--color-base-300) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.react-tabs__tab {
+  color: var(--color-base-content);
+  border-radius: 0.5rem 0.5rem 0 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.react-tabs__tab--selected {
+  background-color: var(--color-base-100) !important;
+  border-color: var(--color-accent) var(--color-accent) var(--color-base-100) !important;
+  color: #f79837 !important;
+  font-weight: 700;
+}
+
+.react-tabs__tab:focus:after {
+  background: transparent !important;
 }

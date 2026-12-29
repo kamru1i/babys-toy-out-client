@@ -4,8 +4,8 @@ import "react-tabs/style/react-tabs.css";
 import CategoryCard from "./CategoryCard";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { ClipLoader } from "react-spinners";
 import { API_BASE_URL } from "../../../config/api";
+import { CardSkeletonGrid } from "../../../components/Skeletons";
 
 const CATEGORIES = [
   "Lego City",
@@ -59,27 +59,23 @@ const Category = () => {
 
   const renderPanelContent = () => {
     if (loading) {
-      return (
-        <div className="flex justify-center py-12">
-          <ClipLoader color="#F79837" size={50} />
-        </div>
-      );
+      return <CardSkeletonGrid count={4} />;
     }
 
     if (error) {
-      return <p className="text-red-600 text-lg py-10">{error}</p>;
+      return <p className="text-error text-lg py-10">{error}</p>;
     }
 
     if (allToys.length === 0) {
       return (
-        <p className="text-gray-500 text-lg py-10">
+        <p className="opacity-70 text-lg py-10">
           No toys found in this category.
         </p>
       );
     }
 
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
         {allToys.map((toy) => (
           <CategoryCard key={toy._id} toy={toy} />
         ))}
@@ -88,18 +84,18 @@ const Category = () => {
   };
 
   return (
-    <div
+    <section
+      id="categories"
       data-aos="fade-up"
-      data-aos-duration="3000"
-      className="mt-36 mb-16 px-7 lg:px-16"
+      data-aos-duration="1200"
+      className="mt-24 mb-16 px-7 lg:px-16 scroll-mt-24"
     >
-      <div className="space-y-6 mb-16">
+      <div className="space-y-4 mb-12">
         <h2 className="text-3xl lg:text-5xl font-bold text-center">
           Shop by <span className="text-[#F79837]">Category</span>
         </h2>
-        <p className="text-center text-xl">
-          The customized category base shop is for you to ensure good user
-          experience.
+        <p className="text-center text-lg lg:text-xl opacity-80">
+          Browse curated LEGO themes, save favorites, or add directly to cart.
         </p>
       </div>
       <Tabs
@@ -114,7 +110,7 @@ const Category = () => {
         <TabList>
           {CATEGORIES.map((category) => (
             <Tab key={category}>
-              <span className="text-lg font-medium">{category}</span>
+              <span className="text-base lg:text-lg font-medium">{category}</span>
             </Tab>
           ))}
         </TabList>
@@ -123,7 +119,7 @@ const Category = () => {
           <TabPanel key={category}>{renderPanelContent()}</TabPanel>
         ))}
       </Tabs>
-    </div>
+    </section>
   );
 };
 
