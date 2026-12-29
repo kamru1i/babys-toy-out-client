@@ -6,6 +6,7 @@ import useTitle from "../../hooks/useTitle";
 import { ShopContext } from "../../Providers/ShopContext";
 import { AuthContext } from "../../Providers/AuthContext";
 import { API_BASE_URL, authFetch, formatPrice } from "../../config/api";
+import { handleToyImageError, resolveToyImage } from "../../config/toyImages";
 
 const Cart = () => {
   useTitle("Cart & Checkout");
@@ -131,7 +132,8 @@ const Cart = () => {
                 className="w-24 h-24 rounded-lg bg-white border border-base-300 p-2 shrink-0"
               >
                 <img
-                  src={item.image}
+                  src={resolveToyImage(item.image)}
+                  onError={handleToyImageError}
                   alt={item.productName}
                   className="w-full h-full object-contain"
                 />

@@ -12,6 +12,7 @@ import Swal from "sweetalert2";
 import useTitle from "../../../hooks/useTitle";
 import StarRating from "../../../components/StarRating";
 import { API_BASE_URL, authFetch, formatPrice } from "../../../config/api";
+import { handleToyImageError, resolveToyImage } from "../../../config/toyImages";
 import { AuthContext } from "../../../Providers/AuthContext";
 import { ShopContext } from "../../../Providers/ShopContext";
 
@@ -216,7 +217,8 @@ const ViewDetails = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start bg-base-100 border border-base-300 rounded-2xl p-6 lg:p-10 shadow-sm">
         <div className="bg-white rounded-xl p-6 border border-base-300">
           <img
-            src={image}
+            src={resolveToyImage(image)}
+            onError={handleToyImageError}
             alt={productName || "LEGO toy"}
             className="w-full max-h-[420px] object-contain mx-auto"
           />

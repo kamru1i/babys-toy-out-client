@@ -5,6 +5,7 @@ import Swal from "sweetalert2";
 import useTitle from "../../hooks/useTitle";
 import { ShopContext } from "../../Providers/ShopContext";
 import { formatPrice } from "../../config/api";
+import { handleToyImageError, resolveToyImage } from "../../config/toyImages";
 import StarRating from "../../components/StarRating";
 
 const Wishlist = () => {
@@ -58,7 +59,8 @@ const Wishlist = () => {
           >
             <figure className="bg-white p-4">
               <img
-                src={toy.image}
+                src={resolveToyImage(toy.image)}
+                onError={handleToyImageError}
                 alt={toy.productName}
                 className="h-48 w-full object-contain"
               />

@@ -4,12 +4,12 @@ import heroBg from "../../../assets/banner-hero.webp";
 const Banner = () => {
   return (
     <div
-      className="hero place-items-start min-h-[600px] lg:min-h-[680px]"
+      className="hero min-h-[calc(100svh-74px)] bg-cover bg-center"
       style={{
         backgroundImage: `url(${heroBg})`,
       }}
     >
-      <div className="hero-content text-left text-white bg-gradient-to-r w-full h-full from-[#111827]/90 via-[#111827]/65 to-transparent px-7 lg:px-16 py-16">
+      <div className="hero-content max-w-none w-full h-full min-h-[calc(100svh-74px)] justify-start items-center text-left text-white bg-gradient-to-r from-[#111827]/90 via-[#111827]/65 to-transparent px-7 lg:px-16 py-16">
         <div className="max-w-3xl">
           <span className="inline-block mb-4 px-3 py-1 rounded-full bg-[#F79837]/20 border border-[#F79837]/50 text-[#F79837] font-semibold text-sm tracking-wide">
             Curated Collector LEGO Marketplace

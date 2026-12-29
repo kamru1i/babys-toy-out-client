@@ -4,6 +4,7 @@ import { FaBoxOpen } from "react-icons/fa";
 import useTitle from "../../hooks/useTitle";
 import { AuthContext } from "../../Providers/AuthContext";
 import { API_BASE_URL, authFetch, formatPrice } from "../../config/api";
+import { handleToyImageError, resolveToyImage } from "../../config/toyImages";
 import { TableSkeletonRows } from "../../components/Skeletons";
 
 const Orders = () => {
@@ -102,7 +103,8 @@ const Orders = () => {
                   >
                     <div className="flex items-center gap-3">
                       <img
-                        src={item.image}
+                        src={resolveToyImage(item.image)}
+                        onError={handleToyImageError}
                         alt={item.productName}
                         className="w-12 h-12 rounded bg-white border border-base-300 object-contain p-1"
                       />

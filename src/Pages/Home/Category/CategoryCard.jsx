@@ -4,6 +4,7 @@ import { FaHeart, FaRegHeart, FaShoppingCart } from "react-icons/fa";
 import Swal from "sweetalert2";
 import StarRating from "../../../components/StarRating";
 import { formatPrice } from "../../../config/api";
+import { handleToyImageError, resolveToyImage } from "../../../config/toyImages";
 import { ShopContext } from "../../../Providers/ShopContext";
 
 const CategoryCard = ({ toy }) => {
@@ -55,7 +56,8 @@ const CategoryCard = ({ toy }) => {
         <img
           loading="lazy"
           className="h-56 w-full object-contain hover:scale-105 transition-transform duration-300"
-          src={image}
+          src={resolveToyImage(image)}
+          onError={handleToyImageError}
           alt={productName || "LEGO toy"}
         />
       </figure>

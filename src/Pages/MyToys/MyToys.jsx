@@ -5,6 +5,7 @@ import Swal from "sweetalert2";
 import useTitle from "../../hooks/useTitle";
 import { AuthContext } from "../../Providers/AuthContext";
 import { API_BASE_URL, authFetch, formatPrice } from "../../config/api";
+import { handleToyImageError, resolveToyImage } from "../../config/toyImages";
 import { TableSkeletonRows } from "../../components/Skeletons";
 
 const MyToys = () => {
@@ -291,7 +292,8 @@ const MyToys = () => {
                         <div className="flex items-center gap-3 min-w-[220px]">
                           <div className="p-1.5 w-16 h-16 border border-base-300 rounded bg-white shrink-0">
                             <img
-                              src={toy.image}
+                              src={resolveToyImage(toy.image)}
+                              onError={handleToyImageError}
                               alt={toy.productName || "Toy"}
                               className="w-full h-full object-contain"
                             />

@@ -111,7 +111,7 @@ const NavBar = () => {
   );
 
   return (
-    <nav className="navbar bg-base-200/95 backdrop-blur border-b border-base-300 sticky top-0 z-40 px-4 lg:px-14 py-3">
+    <nav className="navbar min-h-[74px] bg-base-200/95 backdrop-blur border-b border-base-300 sticky top-0 z-40 px-4 lg:px-14 py-3">
       <div className="navbar-start gap-2">
         <div className="dropdown lg:hidden">
           <button

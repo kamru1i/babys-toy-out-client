@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FaHeart, FaRegHeart, FaShoppingCart } from "react-icons/fa";
 import Swal from "sweetalert2";
 import { formatPrice } from "../../config/api";
+import { handleToyImageError, resolveToyImage } from "../../config/toyImages";
 import { ShopContext } from "../../Providers/ShopContext";
 
 const AllToysCard = ({ toy }) => {
@@ -38,7 +39,8 @@ const AllToysCard = ({ toy }) => {
         <div className="flex items-center gap-3 min-w-[220px]">
           <div className="w-14 h-14 rounded bg-white border border-base-300 p-1 shrink-0">
             <img
-              src={image}
+              src={resolveToyImage(image)}
+              onError={handleToyImageError}
               alt={productName || "LEGO toy"}
               loading="lazy"
               className="w-full h-full object-contain"
