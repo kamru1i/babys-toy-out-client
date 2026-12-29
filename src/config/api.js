@@ -1,6 +1,6 @@
 export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
-  "https://babys-toy-out-server.vercel.app"
+  "https://toy-marketplace-server-side-orpin.vercel.app"
 ).replace(/\/$/, "");
 
 export function formatPrice(price) {
