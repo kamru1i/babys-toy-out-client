@@ -17,11 +17,11 @@ Full-stack **React 19 + Vite 8 + Express 5 + MongoDB Atlas + Firebase Auth** e-c
 
 ```mermaid
 flowchart LR
-  User["Browser (React 19 + Vite 8)"] -->|Static Assets & SPA| Hosting["Firebase Hosting"]
-  User -->|Email / Google / Demo Login| Auth["Firebase Auth"]
-  User -->|REST API + Bearer ID Token| API["Vercel Serverless (Express 5)"]
-  API -->|JWKS Verify (jose)| Auth
-  API -->|Zod v4 + Rate Limit + Helmet| DB[("MongoDB Atlas (Cluster0)")]
+  User["Browser (React 19 + Vite 8)"] -->|"Static Assets & SPA"| Hosting["Firebase Hosting"]
+  User -->|"Email / Google / Demo Login"| Auth["Firebase Auth"]
+  User -->|"REST API + Bearer ID Token"| API["Vercel Serverless (Express 5)"]
+  API -->|"JWKS Verify via jose"| Auth
+  API -->|"Zod v4 + Rate Limit + Helmet"| DB[("MongoDB Atlas (Cluster0)")]
 ```
 
 ## Key Features
